@@ -12,7 +12,7 @@ $xml = [IO.File]::ReadAllText("$PSScriptRoot\msix\AppxManifest.xml").Replace('{V
 [IO.File]::WriteAllText("$out\AppxManifest.xml", $xml)
 
 Add-Type -AssemblyName System.Drawing
-$src = [Drawing.Image]::FromFile("$root\assets\kick-round-1024.png")
+$src = [Drawing.Image]::FromFile("$root\assets\terminal-1024.png")
 $icons = @{ StoreLogo = 50; Square44x44Logo = 44; Square150x150Logo = 150; 'Square44x44Logo.scale-200' = 88; 'Square150x150Logo.scale-200' = 300 }
 foreach ($s in 16, 24, 32, 48, 256) {
     $icons["Square44x44Logo.targetsize-$s"] = $s

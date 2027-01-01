@@ -940,7 +940,7 @@ impl App {
         ui.horizontal(|ui| {
             let (r, _) = ui.allocate_exact_size(vec2(72.0, 72.0), Sense::hover());
             ui.painter().rect(r, 18, Color32::BLACK, Stroke::new(1.0, pal().border), StrokeKind::Inside);
-            logo(ui, r.center(), 22.0, hex(ICON_COLORS[self.icon]));
+            theme::icon_mark(ui, r.center(), 34.0, (self.icon > 0).then(|| hex(ICON_COLORS[self.icon])));
             ui.add_space(20.0);
             for (i, &rgb) in ICON_COLORS.iter().enumerate() {
                 let (sr, resp) = ui.allocate_exact_size(vec2(36.0, 36.0), Sense::click());
@@ -1340,7 +1340,7 @@ fn main() -> eframe::Result {
         .with_min_inner_size([820.0, 520.0])
         .with_drag_and_drop(true)
         .with_icon(match theme::prefs().1 {
-            0 => eframe::icon_data::from_png_bytes(include_bytes!("../../assets/kick-round-1024.png")).unwrap_or_default(),
+            0 => eframe::icon_data::from_png_bytes(include_bytes!("../../assets/terminal-1024.png")).unwrap_or_default(),
             i => icon::window(ICON_COLORS[i]),
         });
     let vp = if std::env::var_os("KICK_TEST_OFFSCREEN").is_some() { vp.with_position([-6000.0, 40.0]).with_active(false) } else { vp };

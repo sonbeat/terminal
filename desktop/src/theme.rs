@@ -175,6 +175,16 @@ pub fn logo(ui: &Ui, center: Pos2, h: f32, color: Color32) {
     Image::new(include_image!("../../assets/kick-w.svg")).tint(color).fit_to_exact_size(r.size()).paint_at(ui, r);
 }
 
+/// Dấu >_ trên icon app, cao `h`; không có `color` thì giữ màu gốc (trắng + con trỏ tím)
+pub fn icon_mark(ui: &Ui, center: Pos2, h: f32, color: Option<Color32>) {
+    let img = match color {
+        Some(c) => Image::new(include_image!("../../assets/terminal-mark-w.svg")).tint(c),
+        None => Image::new(include_image!("../../assets/terminal-mark.svg")),
+    };
+    let r = Rect::from_center_size(center, vec2(h * 540.0 / 582.0, h));
+    img.fit_to_exact_size(r.size()).paint_at(ui, r);
+}
+
 /// Hover/chọn: 0 hoặc 1
 pub fn hot(on: bool) -> f32 {
     on as u8 as f32

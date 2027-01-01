@@ -4,12 +4,16 @@ use image::imageops::{FilterType, resize};
 use image::{ExtendedColorType, RgbaImage};
 
 fn source() -> RgbaImage {
-    image::load_from_memory(include_bytes!("../../assets/kick-round-1024.png")).expect("icon png").into_rgba8()
+    image::load_from_memory(include_bytes!("../../assets/terminal-1024.png")).expect("icon png").into_rgba8()
 }
 
-// Icon gốc nền đen chữ trắng: độ sáng điểm ảnh = độ phủ màu
+// Icon gốc nền đen, dấu nhắc trắng, con trỏ tím: màu trắng (mặc định) giữ nguyên bản gốc, màu khác thì tô cả hình,
+// độ sáng điểm ảnh = độ phủ màu
 fn tint(src: &RgbaImage, rgb: u32, size: u32) -> RgbaImage {
     let mut img = resize(src, size, size, FilterType::Lanczos3);
+    if rgb == 0xffffff {
+        return img;
+    }
     let c = [(rgb >> 16) as u8, (rgb >> 8) as u8, rgb as u8];
     for p in img.pixels_mut() {
         let v = p[0].max(p[1]).max(p[2]) as u32;
